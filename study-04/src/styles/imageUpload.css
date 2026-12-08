@@ -1,0 +1,531 @@
+/* Image Upload Component Styles */
+
+.image-upload-container {
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.image-upload-container h2 {
+  margin: 0 0 20px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Upload Area */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 300px;
+}
+
+.upload-area:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.upload-area.dragging {
+  border-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
+}
+
+.upload-content {
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.upload-text {
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.upload-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.upload-button {
+  padding: 12px 24px;
+  background-color: white;
+  color: #667eea;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.upload-button:active {
+  transform: translateY(0);
+}
+
+/* Preview Container */
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.preview-info {
+  padding: 12px 16px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  border-left: 4px solid white;
+}
+
+.preview-status {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.preview-size {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.preview-image-wrapper {
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.preview-actions button {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.analyze-button {
+  background-color: white;
+  color: #667eea;
+  flex: 2;
+}
+
+.analyze-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.retake-button {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  flex: 1;
+}
+
+.retake-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Analysis Progress */
+.analysis-progress {
+  width: 100%;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.progress-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.spinner-dot {
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.spinner-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.spinner-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+.progress-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.progress-hint {
+  font-size: 14px;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.progress-warning {
+  font-size: 13px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background-color: rgba(255, 193, 7, 0.2);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  border-left: 3px solid #ffc107;
+}
+
+/* Ingredients List */
+.ingredients-list-container {
+  width: 100%;
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ingredients-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.ingredients-header h2 {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.ingredients-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: #666;
+}
+
+.total-count,
+.confidence {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ingredients-content {
+  margin-bottom: 20px;
+}
+
+.ingredient-category {
+  margin-bottom: 20px;
+}
+
+.category-title {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-icon {
+  font-size: 20px;
+}
+
+.category-count {
+  margin-left: auto;
+  font-size: 14px;
+  color: #999;
+  font-weight: 400;
+}
+
+.ingredients-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  font-size: 14px;
+  border-left: 3px solid #f0f0f0;
+  transition: all 0.2s ease;
+}
+
+.ingredient-item:hover {
+  background-color: #f0f0f0;
+  border-left-color: #667eea;
+}
+
+.item-freshness {
+  font-size: 16px;
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.item-name {
+  flex: 1;
+  font-weight: 500;
+  color: #333;
+}
+
+.item-quantity {
+  font-size: 12px;
+  color: #999;
+  background-color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.ingredients-notes {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-left: 4px solid #667eea;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.notes-label {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.notes-text {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.ingredients-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  flex: 2;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  flex: 1;
+}
+
+.btn-secondary:hover {
+  background-color: #f9f9f9;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .image-upload-container {
+    padding: 16px;
+  }
+
+  .image-upload-container h2 {
+    font-size: 20px;
+  }
+
+  .upload-area {
+    min-height: 250px;
+    padding: 30px 15px;
+  }
+
+  .upload-icon {
+    font-size: 48px;
+  }
+
+  .upload-text {
+    font-size: 14px;
+  }
+
+  .upload-button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .preview-image-wrapper {
+    max-height: 300px;
+  }
+
+  .preview-actions {
+    flex-direction: column;
+  }
+
+  .preview-actions button {
+    min-width: unset;
+  }
+
+  .analyze-button,
+  .retake-button {
+    flex: unset;
+  }
+
+  .ingredients-list-container {
+    padding: 16px;
+  }
+
+  .ingredients-header h2 {
+    font-size: 20px;
+  }
+
+  .ingredients-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-width: unset;
+  }
+
+  .btn-primary {
+    flex: unset;
+  }
+
+  .ingredients-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-upload-container {
+    padding: 12px;
+  }
+
+  .upload-area {
+    min-height: 200px;
+    padding: 20px 10px;
+  }
+
+  .upload-icon {
+    font-size: 40px;
+  }
+
+  .upload-text {
+    font-size: 12px;
+  }
+
+  .preview-image-wrapper {
+    max-height: 250px;
+  }
+
+  .ingredients-list-container {
+    padding: 12px;
+  }
+
+  .ingredient-item {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .item-name {
+    font-size: 13px;
+  }
+
+  .item-quantity {
+    font-size: 11px;
+  }
+}

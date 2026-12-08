@@ -1,0 +1,24 @@
+{
+  "name": "shopping-list-app",
+  "version": "1.0.0",
+  "description": "Simple shopping list web application",
+  "main": "app.js",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:headed": "playwright test --headed"
+  },
+  "keywords": [
+    "shopping",
+    "list",
+    "app",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

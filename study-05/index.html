@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쇼핑 리스트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🛒 쇼핑 리스트</h1>
+      <p class="subtitle">필요한 물건을 추가하고 관리하세요</p>
+    </div>
+
+    <div class="input-section">
+      <input
+        type="text"
+        id="itemInput"
+        class="input-field"
+        placeholder="물건 이름을 입력하세요... (예: 우유, 계란)"
+        autocomplete="off"
+      >
+      <button id="addBtn" class="add-btn">추가</button>
+    </div>
+
+    <div class="stats">
+      <span class="stat-item">전체: <strong id="totalCount">0</strong></span>
+      <span class="stat-item">완료: <strong id="completedCount">0</strong></span>
+      <span class="stat-item">남은 것: <strong id="remainingCount">0</strong></span>
+    </div>
+
+    <div class="list-section">
+      <ul id="shoppingList" class="shopping-list"></ul>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <p>아직 물건이 없어요</p>
+      <p class="empty-hint">위에서 물건을 추가해보세요!</p>
+    </div>
+
+    <div class="actions">
+      <button id="clearBtn" class="secondary-btn">완료된 항목 삭제</button>
+      <button id="resetBtn" class="danger-btn">전체 삭제</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
